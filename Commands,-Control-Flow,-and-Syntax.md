@@ -1,5 +1,5 @@
 ## Pointer declaration
- * Pointers must be explicitly declared by writing the pointer's name surrounded by tildes (`~`).
+ * Pointers must be explicitly declared by writing the pointer's name (outside a CFB head), followed by a whitespace.
  * Pointer names must contain at least one letter, and may contain alphanumeric characters or underscores only.
  * Pointers are initialized to position [0][0][0] in the Memory Cube.
  * Pointer scope is limited to the CFB body it was declared in, and all CFBs within said body. 
@@ -27,7 +27,8 @@
      * `;`: Get data from the console as a base<sub>10</sub> number, requiring a newline, and set the target cell's value to the base<sub>10</sub> value mod 2<sup>2<sup>S</sub></sub>  
 
 ## Pointer Command Syntax
- * To instruct a pointer to execute a command or series of commands, write the name of the pointer, immediately followed by a pair of parentheses containing zero or more commands. 
+ * To instruct a pointer to execute a command or series of commands, write the name of the pointer followed by a pair of parentheses containing zero or more commands. 
+   * You *cannot* have any whitespace between the pointer and the opening parenthesis! The interpreter will think you're telling it to declare a pointer, then execute a list of commands without specifying what pointer to use.
  * The parentheses are called **command parentheses**, and the command parentheses combined with the commands inside are collectively called **command blocks**, or **CB**s.  
  * CBs may not appear within CFB heads, and may only contain pointer commands.  
  * Example: `my_ptr(+>+>+<<)` will increment the cells [S][T][C], [S][T][C+1], and [S][T][C+2] by one, and then return `my_ptr` to its original position at [S][T][C].
