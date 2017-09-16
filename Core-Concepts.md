@@ -19,9 +19,9 @@ The Memory Cube has three axes:
 <sub><sup><a name="normal-definition">1</a>: In this context, normal means "perpendicular to the plane formed by the horizontal and vertical axes"</sub></sup>
 
 
-Each cell can store 2<sup>S</sup> bits, meaning a cell on sheet 0 can hold a bit of data, a cell on sheet 1 can hold a crumb, a cell on sheet 2 can hold a nibble, a cell on sheet 3 can hold a byte, a cell on sheet 4 can hold a chomp, and so on.
+Each cell can store *S*+1 bits, meaning a cell on sheet 0 can hold a bit of data, a cell on sheet 1 can hold 2 bits, a cell on sheet 2 can hold three bits, and so on.
 
-If a cell over or under flows, it will wrap around to either 0 (the minimum value), or 2<sup>2<sup>S</sup></sup> (the maximum value) respectively.
+If a cell over or under flows, it will wrap around to either 0 (the minimum value), or 2<sup>S</sup> (the maximum value) respectively.
 
 All pointers are initialized with position [0][0][0]. It *is* legal to move to negative positions, but attempting to read or write to any cell at a negative position will cause undefined behavior, most likely a SEGFAULT crash.
 
