@@ -3,7 +3,7 @@ In the real world, data is stored on a finite tape cells that each contain a sin
 
 The first problem to solve is relatively straight forward. In BrainCube, the cells on each sheet double in maximum size each time you go to the next sheet, so cells contain a bit on sheet 0, a crumb (two bits) on sheet 1, a nibble on sheet 2, a byte on sheet 3, and so on.  
 Therefore, the problem is *How do you store a arbitrary, varying number of bits in a single data type?*  
-The best solution (using C++) that I've come up with is using a Datum class that stores a number's bits in a `std::vector<bool>` object, grows the vector when more bits are both required and allowed, and has custom `++` and `--` operators that appropriately twiddle the bits in the vector.
+The best solution (using C++) that I've come up with is using a custom class that stores a number's bits in a `std::vector<bool>` object, and has custom `++` and `--` operators that appropriately twiddle the bits.
 
 Great, that's one problem down! Now we can just go into C++ and write `Datum MemoryCube[∞][∞][∞]`! Except when you do that, the compiler has no idea what an array of ∞ elements even means, let alone how to pre-allocate the infinite amount of RAM it would take. That's the next problem: *How do you store a theoretically infinite amount of data?*  
 Answer: You don't! You only store the data you actually need, and dynamically allocate memory when you need to store more data. To achieve this, you could use a list of lists of lists of Datum objects, and only increase the size of each list when you need to change a non-allocated cell from 0 to a non-zero number.
