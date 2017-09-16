@@ -14,17 +14,17 @@
    * `X`: Move from [S][T][C] to [S+1][T][C]
    * `O`: Move from [S][T][C] to [S-1][T][C]
  * Data Modification Commands
-   * `+`: Increment the value of the target cell by 1
-   * `-`: Decrement the value of the target cell by 1
+   * `+`: Increment the value of the target cell by 1, overflow if needed.
+   * `-`: Decrement the value of the target cell by 1, underflow if needed.
  * Console IO Commands
    * Output commands
-     * `.`: Output the value of the target cell as a character with an ASCII code of (value mod 256), *not* followed by a newline
+     * `.`: Output the value of the target cell as a character with an ASCII code of cell value mod 256, *not* followed by a newline
      * `` ' ``: Output the value of the target cell in binary, followed by a newline
      * `:`: Output the value of the target cell as a base<sub>10</sub> number followed by a newline
    * Input commands
-     * `,`: Get a byte of data from the console as an ASCII character *without* requiring a newline, and set the target cell's value to the ASCII value mod 2<sup>2<sup>S</sup></sup>
-     * `"`: Get data from the console as a binary number, requiring a newline, and set the target cell's value to the binary value mod 2<sup>2<sup>S</sup></sup>
-     * `;`: Get data from the console as a base<sub>10</sub> number, requiring a newline, and set the target cell's value to the base<sub>10</sub> value mod 2<sup>2<sup>S</sub></sub>  
+     * `,`: Get a byte of data from the console as an ASCII character *without* requiring a newline, and set the target cell's value to the ASCII value mod 2<sup>S</sup>
+     * `"`: Get data from the console as a binary number, requiring a newline, and set the target cell's value to the binary value mod 2<sup>S</sup>
+     * `;`: Get data from the console as a base<sub>10</sub> number, requiring a newline, and set the target cell's value to the base<sub>10</sub> value mod 2<sup>S</sub> 
 
 ## Pointer Command Syntax
  * To instruct a pointer to execute a command or series of commands, write the name of the pointer followed by a pair of parentheses containing zero or more commands. 
@@ -38,7 +38,7 @@
  * System commands must appear outside CBs and CFB heads.  
  * The two system commands are:  
     `!`: Stop program execution  
-    `?`: Perform garbage collection
+    `?`: Perform [garbage collection](https://github.com/quietsamurai98/BrainCube/wiki/Memory-Allocation-and-Garbage-Collection)
 
 ## Control Flow Blocks (CFBs)
  * Control flow blocks have two components, called the **head** and **body**. 
