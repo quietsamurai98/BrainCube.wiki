@@ -52,10 +52,13 @@
    * Format: `(head)[body]`  
    * Example: `(myptr)[myptr(-)]` will decrement the value of `myptr`'s target cell *while* `myptr`'s target cell is not equal to zero.  
  * **Repeat Loops**
-   * Format: `(head)(body)`  
+   * Format: `(head)(body)` *or* `(number)(body)`  
    * Example: `(ptr_a)(ptr_b(+))` will increment the value of `ptr_b`'s target cell *n* times, where *n* is the initial value of `ptr_a`'s target cell.  
-   * *Note: The number of times the body is executed is set before executing the body.*  
+   * Notes:  
+     * The number of times the body is executed is set *before executing the body*.  
 Therefore, `(myptr)(myptr(+))` would double the value of `myptr`'s target cell, rather than cause an infinite loop.
+     * The head can be a pointer, *or a hard coded number*.  
+Therefore, `(10)(myptr(+))` would add 10 to `myptr`'s target cell.
 
 ## Comments
  * All comments are block comments, and must start with `/*` and end with `*/`.
