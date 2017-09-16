@@ -2,5 +2,4 @@ Welcome to the BrainCube wiki!
 
 BrainCube is an esoteric programming language I am developing as a side project.  
 
-
-Do not expect to have a working interpreter any time soon, as I am still in the process of writing the design document for the language itself.
+I am in the process of creating an interpreter. Stay tuned!
