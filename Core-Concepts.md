@@ -13,17 +13,18 @@ The Memory Cube has three axes:
     * When writing a pointer's location, the tape position is written second ([S][**T**][C]).  
  3. The normal<sup>[1](#normal-definition)</sup> axis.
     * Moving along this axis allows a pointer to jump from one sheet of tapes to different sheet of tapes, without changing the position along the horizontal or vertical axes.  
-      * Example: If a pointer was targeting the fifth cell on the second tape of sheet zero ([0][1][4]) and you moved it to sheet one, the new position would be [1][1][4], and *not* [1][0][0].
+      * Example: If a pointer was targeting the fifth cell on the second tape of sheet zero ([0][1][4]) and you moved it to sheet one, the new position would be [1][1][4], and *not* [1][0][0].  
+    * The cells on sheet *n* can hold *n*+1 bits of data.
     * The position along this axis is abstractly denoted as **S**, as moving along this axis allows you to change which sheet a pointer is targeting.  
     * When writing a pointer's location, the tape position is written first ([**S**][T][C]).  
 <sub><sup><a name="normal-definition">1</a>: In this context, normal means "perpendicular to the plane formed by the horizontal and vertical axes"</sub></sup>
 
 
-Each cell can store *S*+1 bits, meaning a cell on sheet 0 can hold a bit of data, a cell on sheet 1 can hold 2 bits, a cell on sheet 2 can hold three bits, and so on.
+I mentioned this earlier, and I'll mention it again. **Each cell can store *S*+1 bits**, meaning a cell on sheet 0 can hold 1 bit of data, a cell on sheet 1 can hold 2 bits, a cell on sheet 2 can hold 3 bits, and so on.
 
 If a cell over or under flows, it will wrap around to either 0 (the minimum value), or 2<sup>S</sup> (the maximum value) respectively.
 
-All pointers are initialized with position [0][0][0]. It *is* legal to move to negative positions, but attempting to read or write to any cell at a negative position will cause undefined behavior, most likely a SEGFAULT crash.
+All pointers are initialized with position [0][0][0], and it is *illegal* to move to negative positions.
 
-For the intents and purposes of BrainCube developers, the Memory Cube can be considered to extend infinitely far in positive directions.  
-For the intents and purposes of people writing BrainCube interpreters, see the wiki page on memory allocation and garbage collection.
+For the intents and purposes of most BrainCube developers, the Memory Cube can be considered to extend infinitely far in positive directions.  
+For the intents and purposes of people writing BrainCube interpreters, see [the wiki page on memory allocation and garbage collection](https://github.com/quietsamurai98/BrainCube/wiki/Memory-Allocation-and-Garbage-Collection).
