@@ -1,7 +1,7 @@
 ## Memory Allocation 
 In the real world, data is stored on a finite tape cells that each contain a single bit, not an infinite cube of cells which contain varying numbers of bits. This means that, in order to write an compiler, we have to map an infinitely large 3D data structure onto a finitely sized, one dimensional data structure: RAM. However, due to this being an esolang being developed for fun, not for extreme efficiency, we don't have to solve that mapping problem on our own. Instead, we can write an interpreter in any language that supports nested lists and objects.
 
-The first problem to solve is relatively straight forward. In BrainCube, the cells on each sheet double in maximum size each time you go to the next sheet, so cells contain a bit on sheet 0, a crumb (two bits) on sheet 1, a nibble on sheet 2, a byte on sheet 3, and so on.  
+The first problem to solve is relatively straight forward. In BrainCube, the cells on each sheet increase in maximum size each time you go to the next sheet, so cells contain 1 bit on sheet 0, 2 bits on sheet 1, 3 bits on sheet 2, 4 bits on sheet 3, and so on.  
 Therefore, the problem is *How do you store a arbitrary, varying number of bits in a single data type?*  
 The best solution (using C++) that I've come up with is using a custom class that stores a number's bits in a `std::vector<bool>` object, and has custom `++` and `--` operators that appropriately twiddle the bits.
 
